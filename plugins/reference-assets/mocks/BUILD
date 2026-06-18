@@ -14,6 +14,7 @@ compile_mocks(
     name = "mocks",
     mock_dirs = [
         "action",
+        "badge",
         "choice",
         "collection",
         "image",

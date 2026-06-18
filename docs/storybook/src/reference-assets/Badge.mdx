@@ -1,0 +1,13 @@
+import { Meta, Story } from "@storybook/addon-docs/blocks";
+import { Badge } from "@player-ui/reference-assets-plugin-react";
+import * as BadgeStories from "./Badge.stories";
+
+<Meta title="Reference Assets/Badge" component={Badge} />
+
+# Badge
+
+Badge displays a compact label with an `info` or `error` status.
+
+Use `status="info"` for the blue INFO variant and `status="error"` for the red ERROR variant.
+
+<Story of={BadgeStories.Basic} />

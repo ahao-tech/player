@@ -17,6 +17,36 @@ configure({
 });
 
 describe("Integration tests", () => {
+  describe("Badge", () => {
+    test("renders through the registered reference assets plugin", async () => {
+      const rp = new ReactPlayer({
+        plugins: [new ReferenceAssetsPlugin()],
+      });
+
+      const flow = makeFlow({
+        id: "badge-info",
+        type: "badge",
+        label: "Info",
+        status: "info",
+      });
+
+      render(
+        <React.Suspense fallback="fallback">
+          <rp.Component />
+        </React.Suspense>,
+      );
+
+      await act(async () => {
+        rp.start(flow);
+      });
+
+      const badge = await screen.findByRole("status", { name: "Info" });
+
+      expect(badge.id).toBe("badge-info");
+      expect(badge.textContent).toBe("Info");
+    });
+  });
+
   describe("Input", () => {
     test("beacons the correct custom data value", async () => {
       const handler = vitest.fn();

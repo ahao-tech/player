@@ -31,6 +31,7 @@ import type {
   ChoiceAsset,
   ChoiceItem as ChoiceItemType,
   ChatMessageAsset,
+  BadgeAsset,
 } from "@player-ui/reference-assets-plugin";
 import { dataTypes, validators } from "@player-ui/common-types-plugin";
 
@@ -127,6 +128,10 @@ export const Image = (props: AssetPropsWithChildren<ImageAsset>) => {
 };
 
 Image.Caption = slotFactory("caption");
+
+export const Badge = (props: AssetPropsWithChildren<BadgeAsset>) => {
+  return <Asset type="badge" {...props} />;
+};
 
 export const Input = (
   props: Omit<AssetPropsWithChildren<InputAsset>, "binding"> & {
